@@ -6,8 +6,6 @@ import { useLocation, Link } from "react-router-dom";
 // import Footer from "../components/shared/Footer";
 const adsimag = "/assets/bghero.webp";
 
-const resourseBg = "/assets/bghero.webp";
-
 const TYPECOL = { PDF: "#CC2200", XLSX: "#1f8a5b", PPTX: "#FF9300", DOCX: "#0096FF", ZIP: "#4A4A4A" };
 
 function ResModal({ r, onClose }) {
@@ -19,7 +17,7 @@ function ResModal({ r, onClose }) {
   return (
     <div className="resmodal" style={{ display: "flex" }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="resmodal-card">
-        <button className="resmodal-x" onClick={onClose}>✕</button>
+        <button type="button" aria-label="Close modal" className="resmodal-x" onClick={onClose}>✕</button>
         <div className="resm-head">
           <div className="resicon lg" style={{ background: TYPECOL[r.type] || "#4A4A4A" }}>{r.type}</div>
           <div>
@@ -103,11 +101,22 @@ export default function ResourcesPage() {
 
   return (
     <>
-      <link rel="preload" as="image" href="/assets/bghero.webp" fetchPriority="high" />
       {/* <NavBar active="resources" /> */}
 
-      <section className="hero page-hero" style={{  backgroundImage: `url(${resourseBg})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-        <div className="wrap hero-in">
+      <section className="hero page-hero isolate">
+        <img
+          src="/assets/bghero.webp"
+          srcSet="/assets/bghero-mobile.webp 762w, /assets/bghero.webp 1525w"
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          width={1525}
+          height={581}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none -z-[1]"
+        />
+        <div className="wrap hero-in relative z-[1]">
           <div className="eyebrow eyebrow-white">Free resource library</div>
           <h1>Free <span className="hl">QHSE &amp; ESG</span> <br /> templates, checklists <br /> and audit kits<span className="text-[#f18032]">.</span></h1>
           <p>Thousands of practical, ready-to-use documents shared by the community. Preview any resource here, then sign in to download. Always free.</p>

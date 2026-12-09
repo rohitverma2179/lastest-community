@@ -3,7 +3,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import NavBar from './NavBar';
-import Footer from './Footer';
 
 const CommunityShell = React.lazy(() => import('./CommunityShell'));
 
@@ -12,7 +11,7 @@ const CommunityShell = React.lazy(() => import('./CommunityShell'));
  * using {children} or <Outlet /> to dynamically swap page content on route changes.
  * Automatically scrolls to top on navigation.
  */
-export default function MainLayout({ children }) {
+export default function MainLayout({ children, footer }) {
   const { pathname } = useLocation();
   const prevPathname = useRef(pathname);
 
@@ -44,7 +43,7 @@ export default function MainLayout({ children }) {
     <div className="legacy-styles-wrapper">
       <NavBar />
       {children || <Outlet />}
-      {!hideFooter && <Footer />}
+      {!hideFooter && footer}
     </div>
   );
 }

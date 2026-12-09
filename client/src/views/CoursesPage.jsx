@@ -4,31 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation, Link } from "react-router-dom";
 // import NavBar from "../components/shared/NavBar";
 // import Footer from "../components/shared/Footer";
-import { COURSES, SYL, REVIEWS, syllabusFor } from "../data/courses";
-const courseBg = "/assets/bghero.webp";
+import { SYL, REVIEWS, syllabusFor } from "../data/courses";
 const adsimag = "/assets/bghero.webp";
 const adsbg = "/assets/bghero.webp";
 const heroBg = "/assets/bghero.webp";
-
-// Import course images
-const courseMeeting = "/assets/courses/course_meeting.png";
-const courseLecture = "/assets/courses/course_lecture.png";
-const courseWorkshop = "/assets/courses/course_workshop.png";
-const coursePresentation = "/assets/courses/course_presentation.png";
-const isoDashboard = "/assets/courses/iso_dashboard.png";
-
-const getCourseImage = (title) => {
-  const t = title.toLowerCase();
-  if (t.includes("six sigma")) return courseMeeting;
-  if (t.includes("energy review") || t.includes("energy manager")) return courseLecture;
-  if (t.includes("awareness")) return courseWorkshop;
-  if (t.includes("14001") || t.includes("9001")) return coursePresentation;
-  if (t.includes("nebosh")) return courseWorkshop;
-  if (t.includes("esg")) return courseLecture;
-  if (t.includes("45001")) return courseWorkshop;
-  if (t.includes("waste")) return coursePresentation;
-  return courseMeeting;
-};
 
 const FILTERS = [
   { f: "all", label: "All courses" },
@@ -44,22 +23,6 @@ const FILTERS = [
   { f: "exam", label: "Exam Prep" },
 
 ];
-
-function matches(c, filter, q) {
-  if (filter !== "all" && c.track !== filter && c.dom !== filter) return false;
-  if (q && !(c.t + " " + c.tag + " " + c.d).toLowerCase().includes(q.toLowerCase())) return false;
-  return true;
-}
-
-function sortCourses(list, sort) {
-  return [...list].sort((a, b) => {
-    if (sort === "newest") return list.indexOf(a) - list.indexOf(b);
-    if (sort === "enrolled") return b.enr - a.enr;
-    if (sort === "rating") return b.rat - a.rat;
-    if (sort === "priceLow") return (a.price === "Free" ? 0 : parseInt(a.price.replace(/[^0-9]/g, ""))) - (b.price === "Free" ? 0 : parseInt(b.price.replace(/[^0-9]/g, "")));
-    return (b.enr * b.rat) - (a.enr * a.rat); // popular
-  });
-}
 
 function CourseDetail({ c, onBack }) {
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
@@ -223,12 +186,6 @@ export default function CoursesPage() {
     };
   }, []);
 
-  // eslint-disable-next-line no-unused-vars
-  const list = sortCourses(COURSES.filter(c => matches(c, filter, q)), sort).map(c => ({
-    ...c,
-    image: getCourseImage(c.t)
-  }));
-
   if (detail) {
     return (
       <>
@@ -252,11 +209,22 @@ export default function CoursesPage() {
 
   return (
     <>
-      <link rel="preload" as="image" href="/assets/bghero.webp" fetchPriority="high" />
       {/* <NavBar active="courses" /> */}
 
-      <section className="hero page-hero" style={{ backgroundImage: `url(${courseBg})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-        <div className="wrap hero-in">
+      <section className="hero page-hero isolate">
+        <img
+          src="/assets/bghero.webp"
+          srcSet="/assets/bghero-mobile.webp 762w, /assets/bghero.webp 1525w"
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          width={1525}
+          height={581}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none -z-[1]"
+        />
+        <div className="wrap hero-in relative z-[1]">
           <div className="eyebrow eyebrow-white">eGrowth Learn Hub</div>
           <h1>Recognised <span className="hl">QHSE &amp; ESG certifications</span>, built by practitioners<span className="text-[#f18032]">.</span></h1>
           <p>Browse every course freely, no sign-up needed. Enrol when you're ready and it opens inside your community dashboard, where your progress and certificates live alongside your Merit.</p>

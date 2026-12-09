@@ -83,9 +83,7 @@ export default function HomePage() {
           aria-hidden="true"
           width={1525}
           height={581}
-          fetchPriority="high"
-          loading="eager"
-          decoding="sync"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none -z-[1]"
         />
         <div className="wrap hero-in hero-grid min-w-0 max-w-full overflow-hidden relative z-[1]">
@@ -104,7 +102,23 @@ export default function HomePage() {
               <div><div className="n">18</div><div className="l">States</div></div>
             </div>
           </div>
-          <HeroCarousel />
+          <HeroCarousel
+            firstSlide={
+              <img
+                src="/assets/herocrausal/emergency-preparedness-640.webp"
+                srcSet="/assets/herocrausal/emergency-preparedness-480.webp 480w, /assets/herocrausal/emergency-preparedness-640.webp 640w, /assets/herocrausal/emergency-preparedness.webp 800w"
+                sizes="(max-width: 767px) 356px, 480px"
+                alt="Emergency Preparedness & Response"
+                width={800}
+                height={450}
+                loading="eager"
+                fetchPriority="high"
+                decoding="sync"
+                draggable={false}
+                className="w-full h-full object-cover object-center rounded-[24px] transition-transform duration-500  cursor-grab active:cursor-grabbing"
+              />
+            }
+          />
         </div>
       </section>
 
@@ -193,7 +207,7 @@ export default function HomePage() {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="pad cv-auto" >
+      <section className="pad" >
         <div className="wrap">
           <div className="sec-head-redesign ">
             <div className="eyebrow">Discover the difference</div>
@@ -224,7 +238,7 @@ export default function HomePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="pad wrap cv-auto">
+      <section className="pad wrap">
         <TestimonialsSection />
 
         <div className="rstrip-redesign">
@@ -248,7 +262,7 @@ export default function HomePage() {
       </section>
 
       {/* RESOURCE LIBRARY STATS */}
-      <section className="pad cv-auto" >
+      <section className="pad" >
         <div className="wrap reslib-grid">
           <div>
             <div className="eyebrow">Free resource library</div>
@@ -284,7 +298,7 @@ export default function HomePage() {
       </section>
 
       {/* 2026 REPORT */}
-      <section className="pad wrap px-4 sm:px-6 py-10 md:py-16 cv-auto">
+      <section className="pad wrap px-4 sm:px-6 py-10 md:py-16">
         <div className="report-grid grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-6xl mx-auto">
           <div className="flex flex-col items-start text-left">
             <h2 className="text-[24px] sm:text-3xl md:text-[32px] font-extrabold leading-tight tracking-tight mt-0" style={{ fontFamily: "'Trebuchet MS', system-ui, sans-serif" }}>
@@ -305,7 +319,7 @@ export default function HomePage() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="newsletter-section-minimal cv-auto">
+      <section className="newsletter-section-minimal">
         <div className="wrap newsletter-inner-minimal">
           <div className="newsletter-left-minimal">
             <h2>Get Expert Tips Straight to Your Inbox</h2>

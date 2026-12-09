@@ -50,7 +50,6 @@ export default function NavBar({ active: propActive }) {
               alt="eGrowth India"
               width={320}
               height={48}
-              loading="eager"
               decoding="async"
               className="h-7 sm:h-8 w-auto object-contain my-auto"
             />
@@ -64,7 +63,7 @@ export default function NavBar({ active: propActive }) {
               </Link>
               <div className="dd-mega hidden group-hover:grid grid-cols-3 gap-6 absolute top-full left-0 w-[650px] bg-white border border-gray-100 rounded-xl p-5 shadow-xl z-50">
                 <div className="col flex flex-col gap-1.5">
-                  <h6 className="text-[11px] font-bold text-blue-600 uppercase tracking-wider mb-1">By Standard (ISO)</h6>
+                  <div className="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">By Standard (ISO)</div>
                   <Link to="/courses?q=9001" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">ISO 9001 · Quality</Link>
                   <Link to="/courses?q=14001" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">ISO 14001 · Environment</Link>
                   <Link to="/courses?q=45001" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">ISO 45001 · Safety</Link>
@@ -73,7 +72,7 @@ export default function NavBar({ active: propActive }) {
                   <Link to="/courses?q=iatf" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">IATF 16949 · Automotive</Link>
                 </div>
                 <div className="col flex flex-col gap-1.5">
-                  <h6 className="text-[11px] font-bold text-blue-600 uppercase tracking-wider mb-1">By Role &amp; Level</h6>
+                  <div className="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">By Role &amp; Level</div>
                   <Link to="/courses?f=awareness" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">Awareness Training</Link>
                   <Link to="/courses?f=auditor" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">Internal Auditor</Link>
                   <Link to="/courses?q=lead+auditor" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">Lead Auditor</Link>
@@ -82,7 +81,7 @@ export default function NavBar({ active: propActive }) {
                   <Link to="/courses" onClick={closeMenu} className="text-[13px] text-blue-600 font-semibold cursor-pointer py-1 transition-colors">All Courses →</Link>
                 </div>
                 <div className="col flex flex-col gap-1.5">
-                  <h6 className="text-[11px] font-bold text-blue-600 uppercase tracking-wider mb-1">By Domain &amp; Delivery</h6>
+                  <div className="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">By Domain &amp; Delivery</div>
                   <Link to="/courses?f=quality" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">Quality Management</Link>
                   <Link to="/courses?q=safety" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">Safety &amp; EHS</Link>
                   <Link to="/courses?f=environment" onClick={closeMenu} className="text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer py-1 transition-colors">Environment</Link>

@@ -2554,11 +2554,6 @@
     background: #007aff
   }
 
-  .cv-auto {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 500px;
-  }
-
   /* testimonials extras */
   .trate {
     font-size: 12.5px;
@@ -3894,7 +3889,7 @@
   }
 
   .circle-nav-btn.next {
-    background: #0096ff;
+    background: #0069b8;
     color: #fff;
   }
 
@@ -3903,21 +3898,21 @@
   }
 
   .circle-nav-btn.active {
-    background: #0096ff !important;
+    background: #0069b8 !important;
     color: #fff !important;
-    border: 1px solid #0096ff !important;
+    border: 1px solid #0069b8 !important;
     cursor: pointer !important;
   }
 
   .circle-nav-btn.active:hover {
     background: #005391 !important;
-    border-color: #0085e0 !important;
+    border-color: #005391 !important;
   }
 
   .circle-nav-btn.inactive {
     border: 1px solid #e2e8f0 !important;
     background: #fff !important;
-    color: #94a3b8 !important;
+    color: #64748b !important;
     cursor: not-allowed !important;
   }
 

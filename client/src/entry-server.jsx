@@ -4,6 +4,7 @@ import { Provider } from 'react-redux';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import store from './redux/store.js';
 import MainLayout from './components/layout/MainLayout';
+import Footer from './components/layout/Footer';
 import Home from './pages/Home';
 import ResourcesPage from './pages/ResourcesPage';
 import CoursesPage from './pages/CoursesPage';
@@ -22,7 +23,7 @@ export function render(url) {
     <Provider store={store}>
       <MemoryRouter initialEntries={[url]}>
         <Routes>
-          <Route path="/" element={<MainLayout />}>
+          <Route path="/" element={<MainLayout footer={<Footer />} />}>
             <Route index element={<Home />} />
             <Route path="resources" element={<ResourcesPage />} />  
             <Route path="courses" element={<CoursesPage />} />

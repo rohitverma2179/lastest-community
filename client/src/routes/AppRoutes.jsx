@@ -1,6 +1,7 @@
 import React from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import MainLayout from '../components/layout/MainLayout';
+import Footer from '../components/layout/Footer';
 import CmainLayout from '../components/layout/CmainLayout';
 import Home from '../views/Home';
 import CommunityPage from '../views/CommunityPage';
@@ -35,7 +36,7 @@ import ProtectedRoute from '../components/auth/ProtectedRoute';
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <MainLayout />,
+    element: <MainLayout footer={<Footer />} />,
 
     children: [
       {

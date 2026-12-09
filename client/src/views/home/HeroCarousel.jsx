@@ -26,7 +26,7 @@ const HERO_SLIDES = [
   },
 ];
 
-export default function HeroCarousel() {
+export default function HeroCarousel({ firstSlide = null }) {
   const [active, setActive] = useState(0);
   const [loadExtraSlides, setLoadExtraSlides] = useState(false);
   const dragStartX = useRef(null);
@@ -78,7 +78,9 @@ export default function HeroCarousel() {
       >
         {HERO_SLIDES.map((slide, idx) => (
           <div key={slide.id} className="w-full h-full shrink-0 relative rounded-[24px] overflow-hidden">
-            {idx === 0 || loadExtraSlides || active === idx ? (
+            {idx === 0 && firstSlide ? (
+              firstSlide
+            ) : idx === 0 || loadExtraSlides || active === idx ? (
               <img
                 src={idx === 0 ? slide.image640 : slide.image}
                 srcSet={`${slide.image480} 480w, ${slide.image640} 640w, ${slide.image} 800w`}

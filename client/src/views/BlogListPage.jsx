@@ -3,7 +3,6 @@
 import React, { useEffect } from "react";
 import { getBlogs } from "../data/blog";
 import BlogGrid from "../blog/BlogGrid";
-const resourseBg = "/assets/bghero.webp";
 
 export default function BlogListPage() {
   const blogs = getBlogs();
@@ -17,17 +16,21 @@ export default function BlogListPage() {
 
   return (
     <div className="min-h-screen bg-white text-black pb-20">
-      <link rel="preload" as="image" href="/assets/bghero.webp" fetchPriority="high" />
       {/* Header Hero Banner matching project design */}
-      <section
-        className="hero page-hero"
-        style={{
-          backgroundImage: `url(${resourseBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="wrap hero-in">
+      <section className="hero page-hero isolate">
+        <img
+          src="/assets/bghero.webp"
+          srcSet="/assets/bghero-mobile.webp 762w, /assets/bghero.webp 1525w"
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          width={1525}
+          height={581}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none -z-[1]"
+        />
+        <div className="wrap hero-in relative z-[1]">
           <div className="eyebrow eyebrow-white">
             Knowledge Hub · <span style={{ textTransform: "none" }}>eGrowthIndia</span>
           </div>
